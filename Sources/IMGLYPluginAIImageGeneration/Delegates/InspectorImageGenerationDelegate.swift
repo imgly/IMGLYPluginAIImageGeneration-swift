@@ -29,7 +29,9 @@ final class InspectorImageGenerationDelegate: ImageGenerationDelegate {
     defer { isGenerating = false }
 
     do {
-      let fill = try engine.block.getFill(selectedBlock)
+      guard let fill = try engine.block.getFill(selectedBlock) else {
+        throw AIServiceError.invalidRequest("The selected block has no fill.")
+      }
 
       try engine.block.setState(selectedBlock, state: .pending(progress: 0))
 

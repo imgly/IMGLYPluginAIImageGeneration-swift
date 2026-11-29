@@ -35,7 +35,9 @@ extension Engine {
 
   /// Updates an existing block with a remote URL
   func updateBlockWithURL(_ blockID: DesignBlockID, imageURL: URL) throws {
-    let imageFill = try block.getFill(blockID)
+    guard let imageFill = try block.getFill(blockID) else {
+      throw AIServiceError.invalidRequest("The block has no fill.")
+    }
 
     try block.setString(imageFill, property: "fill/image/imageFileURI", value: imageURL.absoluteString)
     try block.setState(blockID, state: .ready)
